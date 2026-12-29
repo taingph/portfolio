@@ -1,14 +1,12 @@
 export const CATEGORIES = [
   "All",
-  "NLP",
-  "LLM",
   "RAG",
   "Agentic AI",
+  "LLM",
+  "Speech",
   "Computer Vision",
-  "Machine Learning",
+  "NLP",
   "Generative AI",
-  "Deep Learning",
-  "Research",
 ] as const;
 
 export type CategoryName = (typeof CATEGORIES)[number];
@@ -18,23 +16,84 @@ export interface ProjectDefinition {
   displayName: string;
   period: string;
   htmlUrl: string;
+  demoUrl?: string;
   description: string;
-  fallbackLanguage: string;
   techStack: string[];
   highlights: string[];
   categories: Exclude<CategoryName, "All">[];
-  isPinned: boolean;
 }
 
 export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
   {
-    repoName: "manga-scanlation-workspace",
+    repoName: "PDFCraft",
+    displayName: "PDFCraft",
+    period: "Sep 2026 - Dec 2026",
+    htmlUrl: "https://github.com/taingph2502/PDFCraft",
+    description:
+      "A toolkit that lets AI agents translate English PDFs, including scans, into Vietnamese while preserving layout, equations, tables, and images.",
+    techStack: ["Python", "PyMuPDF", "RapidOCR", "ONNX Runtime", "NumPy"],
+    highlights: [
+      "Split the work between AI agents that translate and review and a deterministic program that checks every draft, rejecting any that drop an equation, lose a citation, or change a table's shape.",
+      "Translated a complete 408-page World Bank report (about 149,600 words) in 1 hour 32 minutes for $10.64 in translation, review, and repair costs at API prices, excluding the orchestrating session.",
+      "Grouped 95.9% of paragraphs correctly on 10 unseen test pages, compared with 76.7% for raw PyMuPDF text blocks, and exported to HTML, PDF, and Markdown without retranslating.",
+    ],
+    categories: ["Agentic AI", "LLM", "NLP", "Computer Vision"],
+  },
+  {
+    repoName: "Vietnam-GeoEstate-RAG",
+    displayName: "Vietnam GeoEstate RAG",
+    period: "Nov 2026 - Dec 2026",
+    htmlUrl: "https://github.com/taingph2502/Vietnam-GeoEstate-RAG",
+    description:
+      "A natural-language search engine and assistant for homes on sale in Ho Chi Minh City that explains why each listing matched.",
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "Neo4j",
+      "Ollama",
+      "Docker",
+    ],
+    highlights: [
+      "Combined full-text, vector, and graph retrieval, raising nDCG@10 on 200 new relational questions from 0.380 with hybrid search to 0.923 with the graph branch added.",
+      "Parsed Vietnamese queries with deterministic rules instead of an LLM, so the same question always gives the same editable conditions, each backed by evidence from the data.",
+      "Evaluated on question sets with rules fixed before measurement and bootstrap confidence intervals, and kept search available when Neo4j or Ollama is offline.",
+    ],
+    categories: ["RAG", "LLM", "Agentic AI", "NLP"],
+  },
+  {
+    repoName: "Lightweight-Voice-Agent",
+    displayName: "Lightweight Voice Agent",
+    period: "Nov 2026 - Dec 2026",
+    htmlUrl: "https://github.com/taingph2502/Lightweight-Voice-Agent",
+    description:
+      "A Vietnamese voice assistant that answers from your documents, with speech recognition, retrieval, LLM, and speech synthesis all running locally on a machine with a 4 GB GPU.",
+    techStack: [
+      "Qwen3",
+      "Ollama",
+      "BGE-M3",
+      "VietNote ASR",
+      "NghiTTS",
+      "Silero VAD",
+      "ONNX Runtime",
+      "FastAPI",
+      "Docker",
+    ],
+    highlights: [
+      "Reached a median of 1.11 seconds from the end of speech to the first spoken reply on an RTX 3050 Ti by drafting answers during short pauses and speaking sentence by sentence.",
+      "Compared Vietnamese speech recognition models and chose a quantized one that runs on the CPU, with a 12.5% word error rate on ViMedCSS and 71.1% accuracy on English terms, compared with 25.3% for Zipformer-vi.",
+      "Answered 80.6% of labor-law questions correctly in fast mode and 92.4% in slow mode, citing sources and refusing 80% to 94% of out-of-scope questions.",
+    ],
+    categories: ["Speech", "RAG", "LLM", "Agentic AI"],
+  },
+  {
+    repoName: "Manga-Scanlation-Workspace",
     displayName: "Manga Scanlation Workspace",
     period: "May 2026 - Jul 2026",
-    htmlUrl: "https://github.com/taingph2502/manga-scanlation-workspace",
+    htmlUrl: "https://github.com/taingph2502/Manga-Scanlation-Workspace",
     description:
       "A local-first production workspace for translating Japanese manga into Vietnamese or English while keeping every AI-generated artifact editable, reviewable, and traceable.",
-    fallbackLanguage: "TypeScript",
     techStack: [
       "FastAPI",
       "PyTorch",
@@ -51,16 +110,14 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
       "Built context-aware LLM translation with speaker relationships, glossaries, and translation memory, preserving cross-panel narrative consistency.",
     ],
     categories: ["Computer Vision", "LLM", "Generative AI"],
-    isPinned: true,
   },
   {
-    repoName: "meta-agentic-rag",
+    repoName: "Meta-Agentic-RAG",
     displayName: "Meta-Agentic RAG | Adaptive Multi-Hop QA Research System",
     period: "Mar 2026 - Jul 2026",
-    htmlUrl: "https://github.com/taingph2502/meta-agentic-rag",
+    htmlUrl: "https://github.com/taingph2502/Meta-Agentic-RAG",
     description:
       "A research-oriented multi-hop QA system that lets a RAG agent diagnose weak answers and selectively retrieve or rewrite before returning a final response.",
-    fallbackLanguage: "Python",
     techStack: [
       "LangGraph",
       "Qdrant",
@@ -75,188 +132,15 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
       "Designed a hybrid sparse-dense retrieval pipeline (Qdrant + Elasticsearch) with cross-encoder reranking and citation grounding to reduce unsupported answers.",
       "Implemented cost-aware LLM routing to flag low-quality generations and trigger targeted remediation, balancing accuracy against latency and API cost.",
     ],
-    categories: ["RAG", "LLM", "Agentic AI", "Research"],
-    isPinned: true,
-  },
-  {
-    repoName: "MangaTrans-CLI",
-    displayName: "MangaTrans-CLI",
-    period: "Apr 2026 - May 2026",
-    htmlUrl: "https://github.com/taingph2502/MangaTrans-CLI",
-    description:
-      "A command-line manga translation pipeline designed for automated batch processing on consumer GPUs, from raw pages to cleaned and typeset output.",
-    fallbackLanguage: "Python",
-    techStack: [
-      "PyTorch",
-      "OpenCV",
-      "YOLO",
-      "Ollama",
-      "Qwen",
-      "PaddleOCR-VL",
-      "SFT",
-    ],
-    highlights: [
-      "Developed an asynchronous end-to-end manga translation pipeline covering text detection, OCR, image inpainting, translation, and text rendering with GPU-accelerated processing.",
-      "Fine-tuned PaddleOCR-VL on 21,000 Manga109 images via SFT, raising Japanese Exact Match from 9.2% to 65.9% and lowering Character Error Rate from 55.4% to 9.1%.",
-      "Built a VRAM-aware runtime manager and local LLM translation workflow with Ollama and Qwen 3.5, dynamically scaling image resolution and preserving cross-panel narrative consistency.",
-    ],
-    categories: ["Computer Vision", "LLM", "Generative AI"],
-    isPinned: false,
-  },
-  {
-    repoName: "Vietnamese-Legal-RAG-System",
-    displayName: "Vietnamese Legal RAG System",
-    period: "Apr 2025 - Apr 2025",
-    htmlUrl: "https://github.com/taingph2502/Vietnamese-Legal-RAG-System",
-    description:
-      "An end-to-end experimental RAG system for answering Vietnamese legal questions with domain-adapted retrieval, evidence reranking, grounded generation, and citation-focused evaluation.",
-    fallbackLanguage: "Jupyter Notebook",
-    techStack: [
-      "PyTorch",
-      "Transformers",
-      "Sentence Transformers",
-      "FAISS",
-      "BM25",
-      "RRF",
-      "Unsloth",
-      "TRL",
-    ],
-    highlights: [
-      "Built a domain-specific RAG experimentation pipeline over 230,000 cleaned Vietnamese legal passages, spanning preprocessing, retrieval, generator fine-tuning, and multi-layer evaluation.",
-      "Fine-tuned a Vietnamese bi-encoder and BGE cross-encoder reranker, combining dense retrieval with BM25 through RRF to raise recall@10 from 61.5% to 87.5%.",
-      "Designed a citation-oriented Gemma 4 LoRA pipeline and evaluation suite covering BERTScore, citation precision and recall, and RAGAS faithfulness and relevance metrics.",
-    ],
-    categories: ["RAG", "NLP", "LLM", "Research"],
-    isPinned: true,
-  },
-  {
-    repoName: "Novel-Verse-AI",
-    displayName: "NovelVerse AI",
-    period: "Feb 2026 - Mar 2026",
-    htmlUrl: "https://github.com/taingph2502/Novel-Verse-AI",
-    description:
-      "A self-hosted reading companion that turns Chinese web novels into a searchable Vietnamese library enriched with structured story knowledge and character-aware AI experiences.",
-    fallbackLanguage: "TypeScript",
-    techStack: [
-      "Next.js",
-      "TypeScript",
-      "React",
-      "Supabase",
-      "PostgreSQL",
-      "pgvector",
-      "DeepSeek",
-      "Gemini",
-    ],
-    highlights: [
-      "Built a self-hosted Chinese-to-Vietnamese novel reading platform that crawls source sites, translates chapters, manages a personal library, synthesizes audio, and exports EPUB3.",
-      "Engineered resumable crawl and translation jobs with layered anti-bot fallbacks, SSE progress streaming, pause, resume, cancel, and retry controls, and pre-run cost estimation.",
-      "Extracted timelines, characters, and terminology into structured knowledge, then used pgvector-backed retrieval for semantic lore search, adaptive story Q&A, and grounded character chat.",
-    ],
-    categories: ["LLM", "RAG", "NLP", "Generative AI"],
-    isPinned: false,
-  },
-  {
-    repoName: "2024-DataScience-Salaries-Analysis",
-    displayName: "2024 Data Science Salaries Analysis",
-    period: "Feb 2025 - May 2025",
-    htmlUrl:
-      "https://github.com/taingph2502/2024-DataScience-Salaries-Analysis",
-    description:
-      "A comparative salary-prediction study that evaluates traditional tabular models and LLM-based regression on real-world 2024 data science job listings.",
-    fallbackLanguage: "Jupyter Notebook",
-    techStack: [
-      "Python",
-      "Pandas",
-      "scikit-learn",
-      "XGBoost",
-      "Optuna",
-      "PyTorch",
-      "Transformers",
-      "QLoRA",
-      "Streamlit",
-    ],
-    highlights: [
-      "Built an end-to-end salary prediction study from 2024 Glassdoor job data, covering Selenium-based collection, preprocessing, exploratory analysis, feature engineering, modeling, and deployment.",
-      "Tuned XGBoost with Optuna to reach R² = 0.82, outperforming a Linear Regression baseline at R² = 0.71.",
-      "Benchmarked tabular machine learning against few-shot LLM regression and a QLoRA-fine-tuned Llama 3.1 model, then exposed all three approaches through an interactive Streamlit application.",
-    ],
-    categories: ["Machine Learning", "LLM", "Research"],
-    isPinned: false,
-  },
-  {
-    repoName: "Real-time-Face-Recognition",
-    displayName: "Real-time Face Recognition",
-    period: "Apr 2025 - May 2025",
-    htmlUrl: "https://github.com/taingph2502/Real-time-Face-Recognition",
-    description:
-      "A lightweight webcam application for enrolling, indexing, and recognizing known identities in real time using learned face embeddings.",
-    fallbackLanguage: "Python",
-    techStack: ["PyTorch", "timm", "MTCNN", "FAISS", "OpenCV"],
-    highlights: [
-      "Implemented a command-line workflow for webcam face enrollment, detection, gallery management, and real-time recognition.",
-      "Designed a 128-dimensional, L2-normalized embedding model with a ResNet50d backbone and indexed gallery vectors in FAISS for cosine-similarity search.",
-      "Reduced frame-level prediction flicker with a configurable similarity threshold and sliding 5-of-7-frame voting, while supporting identity addition, removal, and index rebuilding.",
-    ],
-    categories: ["Computer Vision", "Deep Learning"],
-    isPinned: false,
-  },
-  {
-    repoName: "Dense-Passage-Retrieval",
-    displayName: "Dense Passage Retrieval",
-    period: "Jan 2025 - Mar 2025",
-    htmlUrl: "https://github.com/taingph2502/Dense-Passage-Retrieval",
-    description:
-      "A compact, reproducible PyTorch implementation of Dense Passage Retrieval for learning and benchmarking open-domain document retrieval on Natural Questions.",
-    fallbackLanguage: "Python",
-    techStack: [
-      "PyTorch",
-      "Transformers",
-      "FAISS",
-      "Natural Questions",
-      "Wikipedia",
-    ],
-    highlights: [
-      "Reimplemented a streamlined DPR dual-encoder retrieval pipeline over the Natural Questions dataset and the December 2018 English Wikipedia snapshot.",
-      "Achieved 79.1% top-20 and 86.0% top-100 retrieval accuracy in the repository evaluation, compared with 78.4% and 85.4% reported by the original paper.",
-      "Packaged pretrained query and document encoders with reproducible embedding and FAISS retrieval entry points; generated embeddings in 15 hours and built and searched the index in 7 minutes 27 seconds on two NVIDIA T4 GPUs.",
-    ],
-    categories: ["RAG", "NLP", "Deep Learning", "Research"],
-    isPinned: false,
-  },
-  {
-    repoName: "Scene-Text-Recognition",
-    displayName: "Scene Text Recognition",
-    period: "Mar 2025 - Mar 2025",
-    htmlUrl: "https://github.com/taingph2502/Scene-Text-Recognition",
-    description:
-      "A deployable OCR pipeline for detecting and recognizing text in natural-scene images through a modular training, API, and web-interface workflow.",
-    fallbackLanguage: "Jupyter Notebook",
-    techStack: [
-      "PyTorch",
-      "YOLOv11",
-      "CRNN",
-      "CTC",
-      "FastAPI",
-      "Ray Serve",
-      "Streamlit",
-    ],
-    highlights: [
-      "Built a two-stage OCR pipeline that combines YOLOv11m text detection with ResNet34-backed CRNN recognition and CTC sequence decoding.",
-      "Trained and fine-tuned the models on ICDAR2003, recording detector precision of 0.881, recall of 0.905, and mAP@0.5 of 0.925 on the reported validation run.",
-      "Served modular detection and OCR APIs with FastAPI and Ray Serve, paired with a Streamlit interface for GPU-accelerated inference.",
-    ],
-    categories: ["Computer Vision", "Deep Learning"],
-    isPinned: false,
+    categories: ["RAG", "LLM", "Agentic AI"],
   },
   {
     repoName: "carotid-artery-atherosclerosis-detection",
     displayName: "Carotid Artery Atherosclerosis Detection",
     period: "May 2026 - Jul 2026",
-    htmlUrl:
-      "https://github.com/taingph2502/carotid-artery-atherosclerosis-detection",
+    htmlUrl: "https://github.com/taingph2502/carotid-artery-atherosclerosis-detection",
     description:
       "An explainable multimodal deep learning system that combines carotid ultrasound images and clinical biomarkers for patient-level plaque detection, auxiliary risk modeling, and visual interpretation.",
-    fallbackLanguage: "Python",
     techStack: [
       "PyTorch",
       "Torchvision",
@@ -273,38 +157,77 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
       "Engineered patient-level mean pooling, focal/masked multi-task losses, and patient-disjoint stratified 5-fold cross-validation, reporting 0.8881 ± 0.1236 mean AUC-ROC for plaque detection.",
       "Built patient-level Grad-CAM explanations that generated per-image heatmap overlays while preserving multi-image context, enabling visual inspection of evidence behind individual predictions.",
     ],
-    categories: [
-      "Computer Vision",
-      "Machine Learning",
-      "Deep Learning",
-      "Research",
-    ],
-    isPinned: true,
+    categories: ["Computer Vision"],
   },
   {
-    repoName: "ai-news-aggregator",
-    displayName: "AI News Aggregator",
-    period: "Jan 2026 - Feb 2026",
-    htmlUrl: "https://github.com/taingph2502/ai-news-aggregator",
+    repoName: "Vietnamese-Legal-RAG-System",
+    displayName: "Vietnamese Legal RAG System",
+    period: "Apr 2025 - Apr 2025",
+    htmlUrl: "https://github.com/taingph2502/Vietnamese-Legal-RAG-System",
     description:
-      "An automated AI news briefing system that aggregates multi-source updates, generates concise technical summaries, ranks them by reader relevance, and emails a curated digest.",
-    fallbackLanguage: "Python",
-    techStack: ["OpenAI", "Pydantic", "RSS", "Docling", "PostgreSQL", "Docker"],
-    highlights: [
-      "Engineered an end-to-end Python pipeline that collects OpenAI/Anthropic RSS and YouTube updates, enriches web pages with Docling and video transcripts, and delivers personalized AI briefings via SMTP.",
-      "Developed structured LLM workflows with the OpenAI Responses API and Pydantic schemas to generate source-constrained technical summaries, rank relevance against configurable reader profiles, and produce tailored email introductions.",
-      "Designed replaceable source, storage, AI, and delivery layers with PostgreSQL idempotency, duplicate model-call prevention, retryable page enrichment, and stage-level JSON reports for repeatable batch execution.",
+      "An end-to-end experimental RAG system for answering Vietnamese legal questions with domain-adapted retrieval, evidence reranking, grounded generation, and citation-focused evaluation.",
+    techStack: [
+      "PyTorch",
+      "Transformers",
+      "Sentence Transformers",
+      "FAISS",
+      "BM25",
+      "RRF",
+      "Unsloth",
+      "TRL",
     ],
-    categories: ["NLP", "LLM", "Generative AI"],
-    isPinned: false,
+    highlights: [
+      "Built a domain-specific RAG experimentation pipeline over 230,000 cleaned Vietnamese legal passages, spanning preprocessing, retrieval, generator fine-tuning, and multi-layer evaluation.",
+      "Fine-tuned a Vietnamese bi-encoder and BGE cross-encoder reranker, combining dense retrieval with BM25 through RRF to raise recall@10 from 61.5% to 87.5%.",
+      "Designed a citation-oriented Gemma 4 LoRA pipeline and evaluation suite covering BERTScore, citation precision and recall, and RAGAS faithfulness and relevance metrics.",
+    ],
+    categories: ["RAG", "NLP", "LLM"],
+  },
+  {
+    repoName: "Novel-Verse-AI",
+    displayName: "NovelVerse AI",
+    period: "Feb 2026 - Mar 2026",
+    htmlUrl: "https://github.com/taingph2502/Novel-Verse-AI",
+    demoUrl: "https://novel-verse-ai.vercel.app",
+    description:
+      "A self-hosted reading companion that turns Chinese web novels into a searchable Vietnamese library enriched with structured story knowledge and character-aware AI experiences.",
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Supabase",
+      "PostgreSQL",
+      "pgvector",
+      "DeepSeek",
+      "Gemini",
+    ],
+    highlights: [
+      "Built a self-hosted Chinese-to-Vietnamese novel reading platform that crawls source sites, translates chapters, manages a personal library, synthesizes audio, and exports EPUB3.",
+      "Engineered resumable crawl and translation jobs with layered anti-bot fallbacks, SSE progress streaming, pause, resume, cancel, and retry controls, and pre-run cost estimation.",
+      "Extracted timelines, characters, and terminology into structured knowledge, then used pgvector-backed retrieval for semantic lore search, adaptive story Q&A, and grounded character chat.",
+    ],
+    categories: ["LLM", "RAG", "NLP", "Generative AI"],
+  },
+  {
+    repoName: "TutorDesk",
+    displayName: "TutorDesk",
+    period: "Sep 2026 - Sep 2026",
+    htmlUrl: "https://github.com/taingph2502/TutorDesk",
+    description:
+      "A local-first learning workspace, in early development, that turns sources the learner approves into study material with citations and a learner model they can inspect.",
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Pydantic",
+      "Docker",
+    ],
+    highlights: [
+      "Defined a domain model in which citations stay pinned to immutable source versions, so later edits to a source never change earlier claims.",
+      "Set up a modular Next.js and Python monorepo with a versioned, generated API client and one command for linting, type checks, tests, and evaluations.",
+    ],
+    categories: ["LLM", "Agentic AI"],
   },
 ];
-
-export const LANGUAGE_COLORS: Record<string, string> = {
-  Python: "#3572A5",
-  TypeScript: "#3178c6",
-  JavaScript: "#f1e05a",
-  "Jupyter Notebook": "#DA5B0B",
-  Rust: "#dea584",
-  Go: "#00ADD8",
-};

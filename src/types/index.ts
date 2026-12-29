@@ -40,46 +40,11 @@ export interface ExperienceEntry {
   bullets: string[];
 }
 
-export interface SocialActivityEntry {
-  title: string;
-  role: string;
-  period: string;
-  bullets: string[];
-}
-
 export interface CertificationEntry {
   name: string;
   provider: string;
+  result?: string;
   date: string;
   url?: string;
   icon: string;
 }
-
-export interface GitHubRepo {
-  name: string;
-  description: string | null;
-  html_url: string;
-  homepage: string | null;
-  stargazers_count: number;
-  language: string | null;
-  topics: string[];
-}
-
-export interface Project extends GitHubRepo {
-  displayName: string;
-  period: string;
-  techStack: string[];
-  highlights: string[];
-  categories: string[];
-  isPinned: boolean;
-}
-
-export type TabName =
-  | "About"
-  | "Education"
-  | "Experience"
-  | "Skills"
-  | "Certifications"
-  | "Projects"
-  | "Activities"
-  | "Contact";

@@ -1,0 +1,96 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { CATEGORIES, PROJECT_DEFINITIONS } from "@/data/projects";
+import { formatPeriod } from "@/lib/format";
+
+export default function Projects() {
+  const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("All");
+  const visible = PROJECT_DEFINITIONS.filter(
+    (project) => category === "All" || project.categories.includes(category),
+  );
+  const [selected, setSelected] = useState(PROJECT_DEFINITIONS[0].repoName);
+  // A filter can hide the selected project; fall back to the first one shown.
+  const current = visible.some((p) => p.repoName === selected) ? selected : visible[0]?.repoName;
+
+  return (
+    <section className="section wrap" id="projects">
+      <h2 className="heading">
+        Projects, <em>all open on GitHub</em>
+      </h2>
+      <div className="filters" role="group" aria-label="Filter projects by topic">
+        {CATEGORIES.map((name) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={name === category}
+            onClick={() => setCategory(name)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <div className="window">
+        <div className="window-bar" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <span>github.com/taingph2502</span>
+        </div>
+        <ul
+          className="projects"
+          style={{
+            gridTemplateRows: `repeat(${visible.length}, auto) 1fr`,
+          }}
+        >
+          {visible.map((project) => {
+            const isOpen = project.repoName === current;
+            const panelId = `project-${project.repoName}`;
+            return (
+              <li key={project.repoName}>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => setSelected(project.repoName)}
+                >
+                  <b>{project.displayName}</b>
+                  <small>{formatPeriod(project.period)}</small>
+                </button>
+                <article
+                  id={panelId}
+                  hidden={!isOpen}
+                  style={{ gridRow: `1 / span ${visible.length + 1}` }}
+                >
+                  <h3>{project.displayName}</h3>
+                  <p className="project-lead">{project.description}</p>
+                  <ul className="bullets">
+                    {project.highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                  <ul className="stack" aria-label="Built with">
+                    {project.techStack.map((tech) => (
+                      <li key={tech}>{tech}</li>
+                    ))}
+                  </ul>
+                  <div className="project-links">
+                    <a href={project.htmlUrl} target="_blank" rel="noopener noreferrer">
+                      View code <ArrowUpRight size={16} aria-hidden />
+                    </a>
+                    {project.demoUrl && (
+                      <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                        Open demo <ArrowUpRight size={16} aria-hidden />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}

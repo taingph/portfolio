@@ -11,6 +11,7 @@ export const certificationEntries: CertificationEntry[] = [
   {
     name: "IELTS — International English Language Testing System",
     provider: "IDP Education Ltd",
+    result: "7.0 overall",
     date: "Oct 2025",
     url: "https://drive.google.com/file/d/127eHIz2o6ZOsf4o4nm9XrhAABMKuYtEc/view?usp=drive_link",
     icon: "award",
@@ -46,6 +47,7 @@ export const certificationEntries: CertificationEntry[] = [
   {
     name: "IELTS — International English Language Testing System",
     provider: "British Council",
+    result: "7.0 overall",
     date: "Mar 2022",
     url: "https://drive.google.com/file/d/1XKpMSHnzu5v5KgajIXiENKpwqI2Rn8ft/view?usp=drive_link",
     icon: "award",
