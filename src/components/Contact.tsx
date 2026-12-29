@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { Mail, Phone } from "lucide-react";
 import { personalInfo, socialLinks } from "@/data/personal";
 import { isEmailConfigured, sendContactEmail } from "@/lib/emailjs";
+import Reveal from "./Reveal";
 
 type Status = "idle" | "sending" | "sent" | "failed";
 
@@ -42,7 +43,7 @@ export default function Contact() {
 
   return (
     <section className="wrap" id="contact">
-      <div className="contact">
+      <Reveal className="contact">
         <div>
           <h2 className="heading">
             Let’s build <em>reliable AI systems</em>
@@ -99,7 +100,7 @@ export default function Contact() {
               `The message was not sent. Try again, or email ${personalInfo.email}.`}
           </p>
         </form>
-      </div>
+      </Reveal>
     </section>
   );
 }

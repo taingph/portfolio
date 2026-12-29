@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 
 const SECTIONS = [
@@ -45,7 +46,7 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header className="nav" data-solid={scrolled || open}>
+    <motion.header layoutRoot className="nav" data-solid={scrolled || open}>
       <nav className="nav-bar" aria-label="Main">
         <a className="nav-brand" href="#top" onClick={() => setOpen(false)}>
           Tai Nguyen Phu
@@ -60,7 +61,14 @@ export default function Nav() {
                   aria-current={active === id ? "true" : undefined}
                   onClick={() => setOpen(false)}
                 >
-                  {name}
+                  {active === id && (
+                    <motion.i
+                      className="nav-marker"
+                      layoutId="nav-marker"
+                      transition={{ type: "spring", duration: 0.5, bounce: 0.1 }}
+                    />
+                  )}
+                  <span>{name}</span>
                 </a>
               </li>
             );
@@ -80,6 +88,6 @@ export default function Nav() {
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </nav>
-    </header>
+    </motion.header>
   );
 }

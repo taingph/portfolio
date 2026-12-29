@@ -1,15 +1,16 @@
 import { ArrowUpRight } from "lucide-react";
 import { certificationEntries } from "@/data/certifications";
+import Reveal from "./Reveal";
 
 export default function Certifications() {
   return (
     <section className="section wrap" id="certifications">
-      <h2 className="heading">
+      <Reveal as="h2" className="heading">
         Certifications, <em>each one linked</em>
-      </h2>
+      </Reveal>
       <ul className="certificates">
         {certificationEntries.map((entry) => (
-          <li key={entry.name + entry.date}>
+          <Reveal as="li" key={entry.name + entry.date}>
             <a href={entry.url} target="_blank" rel="noopener noreferrer">
               <span className="period">{entry.date}</span>
               <span className="certificate-name">
@@ -20,7 +21,7 @@ export default function Certifications() {
               <ArrowUpRight size={18} aria-hidden />
               <span className="sr-only">Opens the certificate in a new tab</span>
             </a>
-          </li>
+          </Reveal>
         ))}
       </ul>
     </section>

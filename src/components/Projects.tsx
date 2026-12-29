@@ -1,9 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { CATEGORIES, PROJECT_DEFINITIONS } from "@/data/projects";
 import { formatPeriod } from "@/lib/format";
+import Reveal from "./Reveal";
+
+const SPRING = { type: "spring", duration: 0.55, bounce: 0.12 } as const;
 
 export default function Projects() {
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("All");
@@ -14,11 +18,21 @@ export default function Projects() {
   // A filter can hide the selected project; fall back to the first one shown.
   const current = visible.some((p) => p.repoName === selected) ? selected : visible[0]?.repoName;
 
+  const listRef = useRef<HTMLUListElement>(null);
+  const select = (name: string) => {
+    setSelected(name);
+    // In the accordion, closing a panel above can push the tapped row under the menu.
+    requestAnimationFrame(() => {
+      const row = listRef.current?.querySelector('[aria-expanded="true"]');
+      if (row && row.getBoundingClientRect().top < 80) row.scrollIntoView();
+    });
+  };
+
   return (
     <section className="section wrap" id="projects">
-      <h2 className="heading">
+      <Reveal as="h2" className="heading">
         Projects, <em>all open on GitHub</em>
-      </h2>
+      </Reveal>
       <div className="filters" role="group" aria-label="Filter projects by topic">
         {CATEGORIES.map((name) => (
           <button
@@ -28,10 +42,13 @@ export default function Projects() {
             onClick={() => setCategory(name)}
           >
             {name}
+            {name === category && (
+              <motion.i className="filter-line" layoutId="filter" transition={SPRING} />
+            )}
           </button>
         ))}
       </div>
-      <div className="window">
+      <Reveal className="window">
         <div className="window-bar" aria-hidden="true">
           <i />
           <i />
@@ -39,6 +56,8 @@ export default function Projects() {
           <span>github.com/taingph2502</span>
         </div>
         <ul
+          key={category}
+          ref={listRef}
           className="projects"
           style={{
             gridTemplateRows: `repeat(${visible.length}, auto) 1fr`,
@@ -53,8 +72,15 @@ export default function Projects() {
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  onClick={() => setSelected(project.repoName)}
+                  onClick={() => select(project.repoName)}
                 >
+                  {isOpen && (
+                    <motion.i
+                      className="project-marker"
+                      layoutId={`project-marker-${category}`}
+                      transition={SPRING}
+                    />
+                  )}
                   <b>{project.displayName}</b>
                   <small>{formatPeriod(project.period)}</small>
                 </button>
@@ -90,7 +116,7 @@ export default function Projects() {
             );
           })}
         </ul>
-      </div>
+      </Reveal>
     </section>
   );
 }

@@ -1,14 +1,15 @@
 import { skillCategories } from "@/data/skills";
+import Reveal from "./Reveal";
 
 export default function Skills() {
   return (
     <section className="section wrap" id="skills">
-      <h2 className="heading">
+      <Reveal as="h2" className="heading">
         Skills, <em>from data to deployment</em>
-      </h2>
+      </Reveal>
       <dl className="skills">
         {skillCategories.map((category) => (
-          <div key={category.name}>
+          <Reveal key={category.name}>
             <dt>{category.name}</dt>
             <dd>
               <ul>
@@ -17,7 +18,7 @@ export default function Skills() {
                 ))}
               </ul>
             </dd>
-          </div>
+          </Reveal>
         ))}
       </dl>
     </section>

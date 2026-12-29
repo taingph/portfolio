@@ -2,18 +2,21 @@ import Image from "next/image";
 import { MapPin } from "lucide-react";
 import { aboutText, personalInfo } from "@/data/personal";
 import { services } from "@/data/services";
+import Reveal from "./Reveal";
 
 export default function About() {
   return (
     <section className="section wrap" id="about">
-      <h2 className="label">About</h2>
-      <p className="statement">
+      <Reveal as="h2" className="label">
+        About
+      </Reveal>
+      <Reveal as="p" className="statement" index={1}>
         <span>Research ideas in.</span>
         <br />
         Usable systems out.
-      </p>
+      </Reveal>
       <div className="about-grid">
-        <div className="portrait">
+        <Reveal className="portrait">
           <Image
             src={personalInfo.avatar}
             alt={`${personalInfo.name} speaking at a podium`}
@@ -27,19 +30,19 @@ export default function About() {
               <MapPin size={14} aria-hidden /> {personalInfo.location}
             </span>
           </p>
-        </div>
-        <div className="about-text">
+        </Reveal>
+        <Reveal className="about-text" index={1}>
           {aboutText.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-        </div>
+        </Reveal>
       </div>
       <ul className="services">
-        {services.map((service) => (
-          <li key={service.title}>
+        {services.map((service, i) => (
+          <Reveal as="li" key={service.title} index={i}>
             <h3>{service.title}</h3>
             <p>{service.description}</p>
-          </li>
+          </Reveal>
         ))}
       </ul>
     </section>

@@ -1,3 +1,4 @@
+import { MotionRoot } from "@/components/Reveal";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -12,7 +13,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <>
+    <MotionRoot>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -29,6 +30,6 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </MotionRoot>
   );
 }

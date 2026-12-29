@@ -1,16 +1,17 @@
 import Image from "next/image";
 import { educationEntries } from "@/data/education";
 import { formatPeriod } from "@/lib/format";
+import Reveal from "./Reveal";
 
 export default function Education() {
   return (
     <section className="section wrap" id="education">
-      <h2 className="heading">
+      <Reveal as="h2" className="heading">
         Education, <em>all in computer science</em>
-      </h2>
+      </Reveal>
       <ul className="education">
-        {educationEntries.map((entry) => (
-          <li key={entry.degree}>
+        {educationEntries.map((entry, i) => (
+          <Reveal as="li" key={entry.degree} index={i}>
             <p className="period">{formatPeriod(entry.period)}</p>
             <h3>{entry.degree}</h3>
             <div className="school">
@@ -29,7 +30,7 @@ export default function Education() {
                 ))}
               </ul>
             )}
-          </li>
+          </Reveal>
         ))}
       </ul>
     </section>

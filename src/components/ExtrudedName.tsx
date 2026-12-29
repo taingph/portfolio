@@ -52,32 +52,61 @@ function signedArea(points: Point[]) {
 /** "TAI" as stacked slabs. The stack fans out and leans towards the pointer. */
 export default function ExtrudedName() {
   const ref = useRef<SVGSVGElement>(null);
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const [pose, setPose] = useState({ x: 0, y: 0, spread: 0 });
 
   useEffect(() => {
     const area = ref.current?.closest("section");
-    if (!area || !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
-      return;
-    }
+    const target = { x: 0, y: 0, spread: 1 };
+    const current = { x: 0, y: 0, spread: 0 };
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
-    const move = (event: PointerEvent) => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() =>
-        setPointer({
-          x: event.clientX / window.innerWidth - 0.5,
-          y: event.clientY / window.innerHeight - 0.5,
-        }),
-      );
+    let last = 0;
+
+    // Close a fixed share of the remaining distance per unit of time, so the letters
+    // glide to rest at the same speed on 60 Hz and 144 Hz screens.
+    const step = (now: number) => {
+      const elapsed = last ? Math.min(now - last, 50) : 16;
+      last = now;
+      let moving = false;
+      for (const key of ["x", "y", "spread"] as const) {
+        const distance = target[key] - current[key];
+        const settled = still || Math.abs(distance) < 0.001;
+        current[key] = settled
+          ? target[key]
+          : current[key] + distance * (1 - Math.exp(-elapsed / (key === "spread" ? 320 : 180)));
+        moving ||= !settled;
+      }
+      setPose({ ...current });
+      frame = moving ? requestAnimationFrame(step) : 0;
+      if (!moving) last = 0;
     };
-    area.addEventListener("pointermove", move);
+    const start = () => {
+      if (!frame) frame = requestAnimationFrame(step);
+    };
+    const move = (event: PointerEvent) => {
+      if (still || event.pointerType !== "mouse") return;
+      target.x = event.clientX / window.innerWidth - 0.5;
+      target.y = event.clientY / window.innerHeight - 0.5;
+      start();
+    };
+    const leave = () => {
+      target.x = 0;
+      target.y = 0;
+      start();
+    };
+
+    start();
+    area?.addEventListener("pointermove", move);
+    area?.addEventListener("pointerleave", leave);
     return () => {
       cancelAnimationFrame(frame);
-      area.removeEventListener("pointermove", move);
+      area?.removeEventListener("pointermove", move);
+      area?.removeEventListener("pointerleave", leave);
     };
   }, []);
 
-  const direction: Point = [0.78 + pointer.x * 0.5, -0.62 + pointer.y * 0.3];
-  const gap = 6 + Math.hypot(pointer.x, pointer.y) * 6;
+  const direction: Point = [0.78 + pose.x * 0.5, -0.62 + pose.y * 0.3];
+  const gap = 6 + Math.hypot(pose.x, pose.y) * 6;
 
   return (
     <svg ref={ref} className="extruded" viewBox="0 -58 474 280" aria-hidden="true">
@@ -88,8 +117,8 @@ export default function ExtrudedName() {
         </linearGradient>
       </defs>
       {SLABS.map((slab, i) => {
-        const near = i * (THICKNESS + gap);
-        const far = near + THICKNESS;
+        const near = i * (THICKNESS + gap) * pose.spread;
+        const far = near + THICKNESS * pose.spread;
         const at = (d: number): Point => [direction[0] * d, direction[1] * d];
         const [nx, ny] = at(near);
         const [fx, fy] = at(far);

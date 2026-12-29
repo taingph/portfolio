@@ -1,16 +1,17 @@
 import { ArrowUpRight } from "lucide-react";
 import { research } from "@/data/research";
 import RolloutFigure from "./RolloutFigure";
+import Reveal from "./Reveal";
 
 export default function Research() {
   return (
     <section className="research" id="research">
       <div className="wrap">
-        <h2 className="heading">
+        <Reveal as="h2" className="heading">
           Research, <em>now in progress</em>
-        </h2>
+        </Reveal>
         <div className="study">
-          <div>
+          <Reveal>
             <h3>{research.title}</h3>
             <p className="study-subtitle">{research.subtitle}</p>
             <a
@@ -21,23 +22,27 @@ export default function Research() {
             >
               View repository <ArrowUpRight size={17} aria-hidden />
             </a>
-          </div>
-          <dl className="study-facts">
+          </Reveal>
+          <Reveal index={1}>
+            <dl className="study-facts">
             {research.facts.map((fact) => (
               <div key={fact.label}>
                 <dt>{fact.label}</dt>
                 <dd>{fact.value}</dd>
               </div>
             ))}
-          </dl>
+            </dl>
+          </Reveal>
         </div>
-        <RolloutFigure />
+        <Reveal>
+          <RolloutFigure />
+        </Reveal>
         <ul className="questions">
-          {research.questions.map((question) => (
-            <li key={question.title}>
+          {research.questions.map((question, i) => (
+            <Reveal as="li" key={question.title} index={i}>
               <h4>{question.title}</h4>
               <p>{question.detail}</p>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>

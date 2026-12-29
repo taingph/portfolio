@@ -1,18 +1,19 @@
 import Image from "next/image";
 import { experienceEntries } from "@/data/experience";
 import { formatPeriod } from "@/lib/format";
+import Reveal from "./Reveal";
 
 export default function Experience() {
   return (
     <section className="section wrap" id="experience">
-      <h2 className="heading">
+      <Reveal as="h2" className="heading">
         Experience, <em>as an AI engineer</em>
-      </h2>
+      </Reveal>
       <ol className="experience">
         {experienceEntries.map((entry) => {
           const [company, ...terms] = entry.company.split(" · ");
           return (
-            <li key={entry.role}>
+            <Reveal as="li" key={entry.role}>
               <div className="employer">
                 {entry.logo && <Image src={entry.logo} alt="" width={48} height={48} />}
                 <div>
@@ -29,7 +30,7 @@ export default function Experience() {
                   ))}
                 </ul>
               </div>
-            </li>
+            </Reveal>
           );
         })}
       </ol>
