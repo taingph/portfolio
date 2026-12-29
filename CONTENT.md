@@ -3,7 +3,7 @@
 ## Personal Information
 
 - Name: Tai Nguyen Phu
-- Role: LLM & AI Agent Engineer
+- Role: AI Engineer
 - Tagline: Building reliable, context-aware AI systems—from grounded retrieval and agents to document intelligence and voice.
 - Avatar: https://drive.google.com/file/d/1JQaXpcqruW_UrJuMT4kIkg2Qpb5qfh6D/view?usp=drive_link
 - Birthday: February 25, 2004

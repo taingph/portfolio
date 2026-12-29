@@ -18,13 +18,13 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Tai Nguyen Phu — LLM & AI Agent Engineer",
+  title: "Tai Nguyen Phu — AI Engineer",
   description:
-    "LLM and AI Agent Engineer building reliable agentic RAG systems, multimodal document intelligence, and applied AI products.",
+    "AI Engineer building reliable agentic RAG systems, multimodal document intelligence, and applied AI products.",
   openGraph: {
-    title: "Tai Nguyen Phu — LLM & AI Agent Engineer",
+    title: "Tai Nguyen Phu — AI Engineer",
     description:
-      "LLM and AI Agent Engineer building reliable agentic RAG systems, multimodal document intelligence, and applied AI products.",
+      "AI Engineer building reliable agentic RAG systems, multimodal document intelligence, and applied AI products.",
     type: "website",
   },
 };

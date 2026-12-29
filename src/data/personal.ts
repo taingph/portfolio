@@ -2,13 +2,13 @@ import { PersonalInfo, SocialLink } from "@/types";
 
 export const personalInfo: PersonalInfo = {
   name: "Tai Nguyen Phu",
-  title: "LLM & AI Agent Engineer",
+  title: "AI Engineer",
   tagline:
     "Building reliable, context-aware AI systems—from grounded retrieval and agents to document intelligence and voice.",
   dob: "February 25, 2004",
   location: "Ho Chi Minh, Vietnam",
   summary:
-    "LLM and AI Agent Engineer specializing in reliable agentic RAG, multimodal document intelligence, voice, and applied AI systems.",
+    "AI Engineer specializing in reliable agentic RAG, multimodal document intelligence, voice, and applied AI systems.",
   email: "tainguyenphu2502@gmail.com",
   phone: "+84 945 409 269",
   avatar: "/images/me.png",
