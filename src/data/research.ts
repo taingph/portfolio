@@ -2,12 +2,19 @@
 export const research = {
   title:
     "Decomposing and Reducing the Compounding Error of Kolmogorov–Arnold Networks in Recursive Multi-step Forecasting of Multivariate Time Series",
-  subtitle: "An empirical study on raw water quality data from the Saigon River",
-  url: "https://github.com/taingph2502/KAN-Recursive-Error-in-Timeseries",
+  subtitle:
+    "An empirical study on raw water quality data from the Saigon River",
+  url: "https://github.com/taingph/KAN-Recursive-Error-in-Timeseries",
   facts: [
     { label: "Status", value: "Master's thesis, in progress" },
-    { label: "Data", value: "13 water quality variables, daily, Feb 2017 to Dec 2022" },
-    { label: "Forecast range", value: "14 days, with rollouts to 30 days for error analysis" },
+    {
+      label: "Data",
+      value: "13 water quality variables, daily, Feb 2017 to Dec 2022",
+    },
+    {
+      label: "Forecast range",
+      value: "14 days, with rollouts to 30 days for error analysis",
+    },
     { label: "Compared with", value: "Persistence, Ridge, VAR, MLP, and GRU" },
   ],
   questions: [

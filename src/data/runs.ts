@@ -1,4 +1,4 @@
-/** Hero walkthroughs. Every figure here comes from src/data/projects.ts. */
+/** Hero walkthroughs. Figures come from src/data/projects.ts or the README of each repo. */
 export interface Run {
   id: string;
   tab: string;

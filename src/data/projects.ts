@@ -26,16 +26,16 @@ export interface ProjectDefinition {
 export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
   {
     repoName: "PDFCraft",
-    displayName: "PDFCraft",
+    displayName: "PDFCraft – Multi-Agent PDF Translation System",
     period: "Sep 2026 - Dec 2026",
-    htmlUrl: "https://github.com/taingph2502/PDFCraft",
+    htmlUrl: "https://github.com/taingph/PDFCraft",
     description:
       "A toolkit that lets AI agents translate English PDFs, including scans, into Vietnamese while preserving layout, equations, tables, and images.",
     techStack: ["Python", "PyMuPDF", "RapidOCR", "ONNX Runtime", "NumPy"],
     highlights: [
-      "Split the work between AI agents that translate and review and a deterministic program that checks every draft, rejecting any that drop an equation, lose a citation, or change a table's shape.",
-      "Translated a complete 408-page World Bank report (about 149,600 words) in 1 hour 32 minutes for $10.64 in translation, review, and repair costs at API prices, excluding the orchestrating session.",
-      "Grouped 95.9% of paragraphs correctly on 10 unseen test pages, compared with 76.7% for raw PyMuPDF text blocks, and exported to HTML, PDF, and Markdown without retranslating.",
+      "Built a multi-agent LLM system that translates English PDFs into Vietnamese while preserving formulas, tables, and layout, using specialized subagents and skills.",
+      "Designed guardrails catching all 1,376 injected structural errors, plus an LLM-as-a-judge loop cutting the flagged rate of reviewed segments from 11.3% to 1.2%.",
+      "Developed a PDF parsing pipeline using RapidOCR and Docling layout detection (PyTorch-to-ONNX), achieving 95.9% segmentation accuracy versus PyMuPDF’s 76.7% on held-out pages.",
     ],
     categories: ["Agentic AI", "LLM", "NLP", "Computer Vision"],
   },
@@ -43,7 +43,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     repoName: "Vietnam-GeoEstate-RAG",
     displayName: "Vietnam GeoEstate RAG",
     period: "Nov 2026 - Dec 2026",
-    htmlUrl: "https://github.com/taingph2502/Vietnam-GeoEstate-RAG",
+    htmlUrl: "https://github.com/taingph/Vietnam-GeoEstate-RAG",
     description:
       "A natural-language search engine and assistant for homes on sale in Ho Chi Minh City that explains why each listing matched.",
     techStack: [
@@ -56,9 +56,9 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
       "Docker",
     ],
     highlights: [
-      "Combined full-text, vector, and graph retrieval, raising nDCG@10 on 200 new relational questions from 0.380 with hybrid search to 0.923 with the graph branch added.",
-      "Parsed Vietnamese queries with deterministic rules instead of an LLM, so the same question always gives the same editable conditions, each backed by evidence from the data.",
-      "Evaluated on question sets with rules fixed before measurement and bootstrap confidence intervals, and kept search available when Neo4j or Ollama is offline.",
+      "Built a graph-enhanced RAG assistant over 3,700+ real-estate listings with an idempotent data and embedding pipeline.",
+      "Developed a multi-turn tool-calling agent with SSE streaming, read-only guardrails, and citation ID validation.",
+      "Improved nDCG@10 from 0.38 to 0.92 on 200 relational queries by adding Neo4j graph retrieval to hybrid search.",
     ],
     categories: ["RAG", "LLM", "Agentic AI", "NLP"],
   },
@@ -66,7 +66,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     repoName: "Lightweight-Voice-Agent",
     displayName: "Lightweight Voice Agent",
     period: "Nov 2026 - Dec 2026",
-    htmlUrl: "https://github.com/taingph2502/Lightweight-Voice-Agent",
+    htmlUrl: "https://github.com/taingph/Lightweight-Voice-Agent",
     description:
       "A Vietnamese voice assistant that answers from your documents, with speech recognition, retrieval, LLM, and speech synthesis all running locally on a machine with a 4 GB GPU.",
     techStack: [
@@ -81,9 +81,9 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
       "Docker",
     ],
     highlights: [
-      "Reached a median of 1.11 seconds from the end of speech to the first spoken reply on an RTX 3050 Ti by drafting answers during short pauses and speaking sentence by sentence.",
-      "Compared Vietnamese speech recognition models and chose a quantized one that runs on the CPU, with a 12.5% word error rate on ViMedCSS and 71.1% accuracy on English terms, compared with 25.3% for Zipformer-vi.",
-      "Answered 80.6% of labor-law questions correctly in fast mode and 92.4% in slow mode, citing sources and refusing 80% to 94% of out-of-scope questions.",
+      "Built a local Vietnamese voice agent on a 4GB GPU (VAD, ASR, RAG, LLM, TTS) using FastAPI, WebSocket, and asyncio.",
+      "Engineered a Vietnamese labor-law RAG pipeline with structure-aware chunking and two-stage refusal, fine-tuned Qwen3-1.7B with LoRA, and built a reproducible evaluation suite.",
+      "Achieved 1.1s median latency from end of speech to first audio via speculative drafting and sentence-level TTS streaming.",
     ],
     categories: ["Speech", "RAG", "LLM", "Agentic AI"],
   },
@@ -91,7 +91,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     repoName: "Manga-Scanlation-Workspace",
     displayName: "Manga Scanlation Workspace",
     period: "May 2026 - Jul 2026",
-    htmlUrl: "https://github.com/taingph2502/Manga-Scanlation-Workspace",
+    htmlUrl: "https://github.com/taingph/Manga-Scanlation-Workspace",
     description:
       "A local-first production workspace for translating Japanese manga into Vietnamese or English while keeping every AI-generated artifact editable, reviewable, and traceable.",
     techStack: [
@@ -115,7 +115,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     repoName: "Meta-Agentic-RAG",
     displayName: "Meta-Agentic RAG | Adaptive Multi-Hop QA Research System",
     period: "Mar 2026 - Jul 2026",
-    htmlUrl: "https://github.com/taingph2502/Meta-Agentic-RAG",
+    htmlUrl: "https://github.com/taingph/Meta-Agentic-RAG",
     description:
       "A research-oriented multi-hop QA system that lets a RAG agent diagnose weak answers and selectively retrieve or rewrite before returning a final response.",
     techStack: [
@@ -138,7 +138,8 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     repoName: "carotid-artery-atherosclerosis-detection",
     displayName: "Carotid Artery Atherosclerosis Detection",
     period: "May 2026 - Jul 2026",
-    htmlUrl: "https://github.com/taingph2502/carotid-artery-atherosclerosis-detection",
+    htmlUrl:
+      "https://github.com/taingph/carotid-artery-atherosclerosis-detection",
     description:
       "An explainable multimodal deep learning system that combines carotid ultrasound images and clinical biomarkers for patient-level plaque detection, auxiliary risk modeling, and visual interpretation.",
     techStack: [
@@ -163,7 +164,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     repoName: "Vietnamese-Legal-RAG-System",
     displayName: "Vietnamese Legal RAG System",
     period: "Apr 2025 - Apr 2025",
-    htmlUrl: "https://github.com/taingph2502/Vietnamese-Legal-RAG-System",
+    htmlUrl: "https://github.com/taingph/Vietnamese-Legal-RAG-System",
     description:
       "An end-to-end experimental RAG system for answering Vietnamese legal questions with domain-adapted retrieval, evidence reranking, grounded generation, and citation-focused evaluation.",
     techStack: [
@@ -187,7 +188,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     repoName: "Novel-Verse-AI",
     displayName: "NovelVerse AI",
     period: "Feb 2026 - Mar 2026",
-    htmlUrl: "https://github.com/taingph2502/Novel-Verse-AI",
+    htmlUrl: "https://github.com/taingph/Novel-Verse-AI",
     demoUrl: "https://novel-verse-ai.vercel.app",
     description:
       "A self-hosted reading companion that turns Chinese web novels into a searchable Vietnamese library enriched with structured story knowledge and character-aware AI experiences.",
@@ -212,7 +213,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     repoName: "TutorDesk",
     displayName: "TutorDesk",
     period: "Sep 2026 - Sep 2026",
-    htmlUrl: "https://github.com/taingph2502/TutorDesk",
+    htmlUrl: "https://github.com/taingph/TutorDesk",
     description:
       "A local-first learning workspace, in early development, that turns sources the learner approves into study material with citations and a learner model they can inspect.",
     techStack: [

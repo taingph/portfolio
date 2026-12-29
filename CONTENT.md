@@ -13,13 +13,13 @@
 
 - Phone: +84 945 409 269
 - Email: tainguyenphu2502@gmail.com
-- GitHub: https://github.com/taingph2502
-- LinkedIn: https://www.linkedin.com/in/taingph2502/
+- GitHub: https://github.com/taingph
+- LinkedIn: https://www.linkedin.com/in/taingph/
 - Facebook: https://www.facebook.com/taingph2502/
 
 ### Resume
 
-- Drive: https://drive.google.com/file/d/1jtKPsenN--3jE13t8EkPA1wk_SoAwbt5/view?usp=drive_link
+- Drive: https://drive.google.com/file/d/1Mf9-_xvJGzq5KPb2b7MDxd4hQ7PYTZ4j/view?usp=drive_link
 
 # II - About
 
@@ -76,7 +76,7 @@ _Le Khiet High School for the Gifted | Sep 2019 — Jun 2022_
 
 - GPA: 3.5/4.0
 - Graduated with honors (very good)
-- First Prize — Provincial Informatics Competition for Excellent Students
+- Second Prize — Provincial Informatics Competition for Excellent Students
 - Second Prize — Provincial Youth Informatics Competition
 - First Prize — City-level Informatics Competition for Excellent Students
 - First Prize — School-level Informatics Competition for Excellent Students
@@ -88,29 +88,28 @@ _Le Khiet High School for the Gifted | Sep 2019 — Jun 2022_
 
 _724SOFTWARE | Mar 2026 — Jun 2026 | Contract | Remote_
 
-- Engineered core components of an education-focused agentic RAG system using LangGraph, with dynamic routing across learning materials and structured databases; used Langfuse traces to diagnose retrieval, latency, and failure patterns.
-- Developed OCR and layout-understanding pipelines for 70,000+ educational document images, spanning VLM fine-tuning, layout preprocessing, and vLLM inference serving.
-- Designed a weighted, polygon-aware fusion algorithm for multi-model text detection, improving bounding-box F1 by 5–10% on complex document layouts.
+- Engineered LangGraph routing for an education agentic RAG system; traced retrieval, latency, and failures in Langfuse.
+- Built OCR and layout-understanding pipelines for 70,000+ documents, from preprocessing, VLM fine-tuning to vLLM serving.
+- Designed a polygon-aware fusion algorithm for multi-model text detection, improving F1 by 5–10% on complex layouts.
 
 ### **AI Engineer Intern**
 
 _CoverGo | Sep 2025 — Feb 2026 | Internship | On-site_
 
-- Improved internal RAG reliability by redesigning structured prompts and integrating citation-grounded Gemini workflows, reducing unsupported and hallucinated responses.
-- Built a DSPy-based prompt optimization pipeline evaluated on 1,000 synthetic product-data cases, reducing manual tuning for the engineering team.
+- Reduced RAG hallucinations by redesigning structured prompts and integrating citation-grounded Gemini workflows.
+- Built a DSPy prompt-optimization pipeline evaluated on 1,000 product cases, cutting manual prompt tuning by 20%.
 
 # V - Skills
 
-- **Programming:** Python, C/C++, SQL, FastAPI, Git, Linux, Qdrant, Elasticsearch, PostgreSQL, OOP, SOLID
-- **Machine Learning:** PyTorch, Transformers, Scikit-learn, Pandas, Numpy, SciPy, XGBoost, GANs
-- **NLP/Computer Vision:** LangChain, LangGraph, PEFT, Unsloth, SFT, DSPy, ONNX, OpenCV, YOLO, SAM, Paddle, vLLM
-- **MLOps:** Docker, Langfuse, MLflow, Weights & Biases, GitHub Actions, PyTest
+- **AI:** PyTorch, Scikit-learn, XGBoost, Transformers, LoRA, Unsloth, LangGraph, LangChain, RAG, YOLO, SAM, ONNX
+- **Programming:** Python, SQL, C/C++, JavaScript/TypeScript, Pandas, NumPy, PostgreSQL, Qdrant, FastAPI
+- **MLOps & Serving:** Docker, vLLM, GCP, GitHub Actions, Langfuse, MLflow, Weights & Biases
 
 # VI - Projects
 
-### PDFCraft
+### PDFCraft – Multi-Agent PDF Translation System
 
-https://github.com/taingph2502/PDFCraft
+https://github.com/taingph/PDFCraft
 
 Sep 2026 - Dec 2026
 
@@ -118,13 +117,13 @@ A toolkit that lets AI agents translate English PDFs, including scans, into Viet
 
 _Python, PyMuPDF, RapidOCR, ONNX Runtime, NumPy_
 
-- Split the work between AI agents that translate and review and a deterministic program that checks every draft, rejecting any that drop an equation, lose a citation, or change a table's shape.
-- Translated a complete 408-page World Bank report (about 149,600 words) in 1 hour 32 minutes for $10.64 in translation, review, and repair costs at API prices, excluding the orchestrating session.
-- Grouped 95.9% of paragraphs correctly on 10 unseen test pages, compared with 76.7% for raw PyMuPDF text blocks, and exported to HTML, PDF, and Markdown without retranslating.
+- Built a multi-agent LLM system that translates English PDFs into Vietnamese while preserving formulas, tables, and layout, using specialized subagents and skills.
+- Designed guardrails catching all 1,376 injected structural errors, plus an LLM-as-a-judge loop cutting the flagged rate of reviewed segments from 11.3% to 1.2%.
+- Developed a PDF parsing pipeline using RapidOCR and Docling layout detection (PyTorch-to-ONNX), achieving 95.9% segmentation accuracy versus PyMuPDF’s 76.7% on held-out pages.
 
 ### Vietnam GeoEstate RAG
 
-https://github.com/taingph2502/Vietnam-GeoEstate-RAG
+https://github.com/taingph/Vietnam-GeoEstate-RAG
 
 Nov 2026 - Dec 2026
 
@@ -132,13 +131,13 @@ A natural-language search engine and assistant for homes on sale in Ho Chi Minh 
 
 _Next.js, TypeScript, FastAPI, PostgreSQL, Neo4j, Ollama, Docker_
 
-- Combined full-text, vector, and graph retrieval, raising nDCG@10 on 200 new relational questions from 0.380 with hybrid search to 0.923 with the graph branch added.
-- Parsed Vietnamese queries with deterministic rules instead of an LLM, so the same question always gives the same editable conditions, each backed by evidence from the data.
-- Evaluated on question sets with rules fixed before measurement and bootstrap confidence intervals, and kept search available when Neo4j or Ollama is offline.
+- Built a graph-enhanced RAG assistant over 3,700+ real-estate listings with an idempotent data and embedding pipeline.
+- Developed a multi-turn tool-calling agent with SSE streaming, read-only guardrails, and citation ID validation.
+- Improved nDCG@10 from 0.38 to 0.92 on 200 relational queries by adding Neo4j graph retrieval to hybrid search.
 
 ### Lightweight Voice Agent
 
-https://github.com/taingph2502/Lightweight-Voice-Agent
+https://github.com/taingph/Lightweight-Voice-Agent
 
 Nov 2026 - Dec 2026
 
@@ -146,13 +145,13 @@ A Vietnamese voice assistant that answers from your documents, with speech recog
 
 _Qwen3, Ollama, BGE-M3, VietNote ASR, NghiTTS, Silero VAD, ONNX Runtime, FastAPI, Docker_
 
-- Reached a median of 1.11 seconds from the end of speech to the first spoken reply on an RTX 3050 Ti by drafting answers during short pauses and speaking sentence by sentence.
-- Compared Vietnamese speech recognition models and chose a quantized one that runs on the CPU, with a 12.5% word error rate on ViMedCSS and 71.1% accuracy on English terms, compared with 25.3% for Zipformer-vi.
-- Answered 80.6% of labor-law questions correctly in fast mode and 92.4% in slow mode, citing sources and refusing 80% to 94% of out-of-scope questions.
+- Built a local Vietnamese voice agent on a 4GB GPU (VAD, ASR, RAG, LLM, TTS) using FastAPI, WebSocket, and asyncio.
+- Engineered a Vietnamese labor-law RAG pipeline with structure-aware chunking and two-stage refusal, fine-tuned Qwen3-1.7B with LoRA, and built a reproducible evaluation suite.
+- Achieved 1.1s median latency from end of speech to first audio via speculative drafting and sentence-level TTS streaming.
 
 ### Manga Scanlation Workspace
 
-https://github.com/taingph2502/Manga-Scanlation-Workspace
+https://github.com/taingph/Manga-Scanlation-Workspace
 
 May 2026 - Jul 2026
 
@@ -166,7 +165,7 @@ _FastAPI, PyTorch, Transformers, PaddleOCR-VL, SFT, ONNX Runtime, Ollama, SQLite
 
 ### Meta-Agentic RAG | Adaptive Multi-Hop QA Research System
 
-https://github.com/taingph2502/Meta-Agentic-RAG
+https://github.com/taingph/Meta-Agentic-RAG
 
 Mar 2026 - Jul 2026
 
@@ -180,7 +179,7 @@ _LangGraph, Qdrant, Elasticsearch, PostgreSQL, DeepSeek, Docker, FastAPI_
 
 ### Carotid Artery Atherosclerosis Detection
 
-https://github.com/taingph2502/carotid-artery-atherosclerosis-detection
+https://github.com/taingph/carotid-artery-atherosclerosis-detection
 
 May 2026 - Jul 2026
 
@@ -194,7 +193,7 @@ _PyTorch, Torchvision, EfficientNet, Scikit-learn, Pandas, NumPy, Pillow, Matplo
 
 ### Vietnamese Legal RAG System
 
-https://github.com/taingph2502/Vietnamese-Legal-RAG-System
+https://github.com/taingph/Vietnamese-Legal-RAG-System
 
 Apr 2025 - Apr 2025
 
@@ -208,7 +207,7 @@ _PyTorch, Transformers, Sentence Transformers, FAISS, BM25, RRF, Unsloth, TRL_
 
 ### NovelVerse AI
 
-https://github.com/taingph2502/Novel-Verse-AI
+https://github.com/taingph/Novel-Verse-AI
 
 Feb 2026 - Mar 2026
 
@@ -222,7 +221,7 @@ _Next.js, TypeScript, React, Supabase, PostgreSQL, pgvector, DeepSeek, Gemini_
 
 ### TutorDesk
 
-https://github.com/taingph2502/TutorDesk
+https://github.com/taingph/TutorDesk
 
 Sep 2026 - Sep 2026
 
@@ -283,10 +282,10 @@ https://drive.google.com/file/d/1XKpMSHnzu5v5KgajIXiENKpwqI2Rn8ft/view?usp=drive
 
 _An Empirical Study on Raw Water Quality Data from the Saigon River | Master's thesis, in progress_
 
-https://github.com/taingph2502/KAN-Recursive-Error-in-Timeseries
+https://github.com/taingph/KAN-Recursive-Error-in-Timeseries
 
 # IX - Contact
 
 ### Let's Build Reliable AI Systems
 
-Have a role, project, or research idea involving LLM agents, RAG, multimodal document AI, or voice? Email me at [tainguyenphu2502@gmail.com](mailto:tainguyenphu2502@gmail.com) or connect with me on [LinkedIn](https://www.linkedin.com/in/taingph2502/).
+Have a role, project, or research idea involving LLM agents, RAG, multimodal document AI, or voice? Email me at [tainguyenphu2502@gmail.com](mailto:tainguyenphu2502@gmail.com) or connect with me on [LinkedIn](https://www.linkedin.com/in/taingph/).

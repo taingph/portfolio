@@ -12,16 +12,16 @@ export const personalInfo: PersonalInfo = {
   email: "tainguyenphu2502@gmail.com",
   phone: "+84 945 409 269",
   avatar: "/images/me.png",
-  resumeUrl: "/resumes/2026-07-21.pdf",
+  resumeUrl: "/resumes/2026-12-29.pdf",
   resumeViewUrl:
-    "https://drive.google.com/file/d/1jtKPsenN--3jE13t8EkPA1wk_SoAwbt5/view?usp=drive_link",
+    "https://drive.google.com/file/d/1Mf9-_xvJGzq5KPb2b7MDxd4hQ7PYTZ4j/view?usp=drive_link",
 };
 
 export const socialLinks: SocialLink[] = [
-  { name: "GitHub", url: "https://github.com/taingph2502", icon: "github" },
+  { name: "GitHub", url: "https://github.com/taingph", icon: "github" },
   {
     name: "LinkedIn",
-    url: "https://www.linkedin.com/in/taingph2502/",
+    url: "https://www.linkedin.com/in/taingph/",
     icon: "linkedin",
   },
   {

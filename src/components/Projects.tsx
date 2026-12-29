@@ -16,7 +16,9 @@ export default function Projects() {
   );
   const [selected, setSelected] = useState(PROJECT_DEFINITIONS[0].repoName);
   // A filter can hide the selected project; fall back to the first one shown.
-  const current = visible.some((p) => p.repoName === selected) ? selected : visible[0]?.repoName;
+  const current = visible.some((p) => p.repoName === selected)
+    ? selected
+    : visible[0]?.repoName;
 
   const listRef = useRef<HTMLUListElement>(null);
   const select = (name: string) => {
@@ -33,7 +35,11 @@ export default function Projects() {
       <Reveal as="h2" className="heading">
         Projects, <em>all open on GitHub</em>
       </Reveal>
-      <div className="filters" role="group" aria-label="Filter projects by topic">
+      <div
+        className="filters"
+        role="group"
+        aria-label="Filter projects by topic"
+      >
         {CATEGORIES.map((name) => (
           <button
             key={name}
@@ -43,7 +49,11 @@ export default function Projects() {
           >
             {name}
             {name === category && (
-              <motion.i className="filter-line" layoutId="filter" transition={SPRING} />
+              <motion.i
+                className="filter-line"
+                layoutId="filter"
+                transition={SPRING}
+              />
             )}
           </button>
         ))}
@@ -53,7 +63,7 @@ export default function Projects() {
           <i />
           <i />
           <i />
-          <span>github.com/taingph2502</span>
+          <span>github.com/taingph</span>
         </div>
         <ul
           key={category}
@@ -102,11 +112,19 @@ export default function Projects() {
                     ))}
                   </ul>
                   <div className="project-links">
-                    <a href={project.htmlUrl} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={project.htmlUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       View code <ArrowUpRight size={16} aria-hidden />
                     </a>
                     {project.demoUrl && (
-                      <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         Open demo <ArrowUpRight size={16} aria-hidden />
                       </a>
                     )}
