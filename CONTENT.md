@@ -4,7 +4,7 @@
 
 - Name: Tai Nguyen Phu
 - Role: LLM & AI Agent Engineer
-- Tagline: Building reliable, context-aware AI systems—from grounded retrieval and agents to multimodal document intelligence.
+- Tagline: Building reliable, context-aware AI systems—from grounded retrieval and agents to document intelligence and voice.
 - Avatar: https://drive.google.com/file/d/1JQaXpcqruW_UrJuMT4kIkg2Qpb5qfh6D/view?usp=drive_link
 - Birthday: February 25, 2004
 - Location: Ho Chi Minh, Vietnam
@@ -15,7 +15,6 @@
 - Email: tainguyenphu2502@gmail.com
 - GitHub: https://github.com/taingph2502
 - LinkedIn: https://www.linkedin.com/in/taingph2502/
-- Hugging Face: https://huggingface.co/YuITC
 - Facebook: https://www.facebook.com/taingph2502/
 
 ### Resume
@@ -26,7 +25,9 @@
 
 ## About Me
 
-I'm an AI engineer based in Ho Chi Minh City, specializing in LLM applications, agentic RAG, and multimodal document intelligence. I work across the full lifecycle—from data preparation and model adaptation to retrieval, evaluation, observability, and deployment—to turn research ideas into usable systems.
+I'm an AI engineer based in Ho Chi Minh City, specializing in LLM applications, agentic RAG, multimodal document intelligence, and speech. I work across the full lifecycle—from data preparation and model adaptation to retrieval, evaluation, observability, and deployment—to turn research ideas into usable systems.
+
+Audio is part of that work too. I build voice agents that listen, look up the answer, and speak it back, running speech recognition, retrieval, and speech synthesis locally on a machine with a 4 GB GPU.
 
 I value measurable improvements, reproducible experiments, and explicit control over data, model behavior, and cost. Alongside my engineering work, I'm pursuing a Master of Computer Science at the University of Information Technology, VNU-HCM.
 
@@ -43,6 +44,10 @@ I build hybrid sparse-dense retrieval, reranking, citation grounding, and evalua
 ### Multimodal Document AI
 
 I train and integrate OCR, vision-language models, layout analysis, and computer vision pipelines that turn complex documents and images into reliable structured data.
+
+### Speech & Voice AI
+
+I build local voice agents that combine voice activity detection, speech recognition, retrieval, and speech synthesis, and I measure their word error rate and response time.
 
 ### Applied AI Engineering
 
@@ -85,7 +90,7 @@ _724SOFTWARE | Mar 2026 — Jun 2026 | Contract | Remote_
 
 - Engineered core components of an education-focused agentic RAG system using LangGraph, with dynamic routing across learning materials and structured databases; used Langfuse traces to diagnose retrieval, latency, and failure patterns.
 - Developed OCR and layout-understanding pipelines for 70,000+ educational document images, spanning VLM fine-tuning, layout preprocessing, and vLLM inference serving.
-- Designed a weighted, polygon-aware fusion algorithm for multi-model text detection, improving bounding-box F1 by 5-10% on complex document layouts.
+- Designed a weighted, polygon-aware fusion algorithm for multi-model text detection, improving bounding-box F1 by 5–10% on complex document layouts.
 
 ### **AI Engineer Intern**
 
@@ -93,13 +98,6 @@ _CoverGo | Sep 2025 — Feb 2026 | Internship | On-site_
 
 - Improved internal RAG reliability by redesigning structured prompts and integrating citation-grounded Gemini workflows, reducing unsupported and hallucinated responses.
 - Built a DSPy-based prompt optimization pipeline evaluated on 1,000 synthetic product-data cases, reducing manual tuning for the engineering team.
-
-### **Undergraduate Research Assistant**
-
-_University of Information Technology | Sep 2024 — Feb 2025 | On-site_
-
-- Evaluated LoRA and QLoRA across downstream NLP tasks, identifying trade-offs in convergence stability, GPU memory usage, and domain-adaptation performance.
-- Built reproducible fine-tuning pipelines with controlled hyperparameter experiments, enabling systematic selection of PEFT configurations for resource-constrained model adaptation.
 
 # V - Skills
 
@@ -110,9 +108,51 @@ _University of Information Technology | Sep 2024 — Feb 2025 | On-site_
 
 # VI - Projects
 
+### PDFCraft
+
+https://github.com/taingph2502/PDFCraft
+
+Sep 2026 - Dec 2026
+
+A toolkit that lets AI agents translate English PDFs, including scans, into Vietnamese while preserving layout, equations, tables, and images.
+
+_Python, PyMuPDF, RapidOCR, ONNX Runtime, NumPy_
+
+- Split the work between AI agents that translate and review and a deterministic program that checks every draft, rejecting any that drop an equation, lose a citation, or change a table's shape.
+- Translated a complete 408-page World Bank report (about 149,600 words) in 1 hour 32 minutes for $10.64 in translation, review, and repair costs at API prices, excluding the orchestrating session.
+- Grouped 95.9% of paragraphs correctly on 10 unseen test pages, compared with 76.7% for raw PyMuPDF text blocks, and exported to HTML, PDF, and Markdown without retranslating.
+
+### Vietnam GeoEstate RAG
+
+https://github.com/taingph2502/Vietnam-GeoEstate-RAG
+
+Nov 2026 - Dec 2026
+
+A natural-language search engine and assistant for homes on sale in Ho Chi Minh City that explains why each listing matched.
+
+_Next.js, TypeScript, FastAPI, PostgreSQL, Neo4j, Ollama, Docker_
+
+- Combined full-text, vector, and graph retrieval, raising nDCG@10 on 200 new relational questions from 0.380 with hybrid search to 0.923 with the graph branch added.
+- Parsed Vietnamese queries with deterministic rules instead of an LLM, so the same question always gives the same editable conditions, each backed by evidence from the data.
+- Evaluated on question sets with rules fixed before measurement and bootstrap confidence intervals, and kept search available when Neo4j or Ollama is offline.
+
+### Lightweight Voice Agent
+
+https://github.com/taingph2502/Lightweight-Voice-Agent
+
+Nov 2026 - Dec 2026
+
+A Vietnamese voice assistant that answers from your documents, with speech recognition, retrieval, LLM, and speech synthesis all running locally on a machine with a 4 GB GPU.
+
+_Qwen3, Ollama, BGE-M3, VietNote ASR, NghiTTS, Silero VAD, ONNX Runtime, FastAPI, Docker_
+
+- Reached a median of 1.11 seconds from the end of speech to the first spoken reply on an RTX 3050 Ti by drafting answers during short pauses and speaking sentence by sentence.
+- Compared Vietnamese speech recognition models and chose a quantized one that runs on the CPU, with a 12.5% word error rate on ViMedCSS and 71.1% accuracy on English terms, compared with 25.3% for Zipformer-vi.
+- Answered 80.6% of labor-law questions correctly in fast mode and 92.4% in slow mode, citing sources and refusing 80% to 94% of out-of-scope questions.
+
 ### Manga Scanlation Workspace
 
-https://github.com/taingph2502/manga-scanlation-workspace
+https://github.com/taingph2502/Manga-Scanlation-Workspace
 
 May 2026 - Jul 2026
 
@@ -126,7 +166,7 @@ _FastAPI, PyTorch, Transformers, PaddleOCR-VL, SFT, ONNX Runtime, Ollama, SQLite
 
 ### Meta-Agentic RAG | Adaptive Multi-Hop QA Research System
 
-https://github.com/taingph2502/meta-agentic-rag
+https://github.com/taingph2502/Meta-Agentic-RAG
 
 Mar 2026 - Jul 2026
 
@@ -138,19 +178,19 @@ _LangGraph, Qdrant, Elasticsearch, PostgreSQL, DeepSeek, Docker, FastAPI_
 - Designed a hybrid sparse-dense retrieval pipeline (Qdrant + Elasticsearch) with cross-encoder reranking and citation grounding to reduce unsupported answers.
 - Implemented cost-aware LLM routing to flag low-quality generations and trigger targeted remediation, balancing accuracy against latency and API cost.
 
-### MangaTrans-CLI
+### Carotid Artery Atherosclerosis Detection
 
-https://github.com/taingph2502/MangaTrans-CLI
+https://github.com/taingph2502/carotid-artery-atherosclerosis-detection
 
-Apr 2026 - May 2026
+May 2026 - Jul 2026
 
-A command-line manga translation pipeline designed for automated batch processing on consumer GPUs, from raw pages to cleaned and typeset output.
+An explainable multimodal deep learning system that combines carotid ultrasound images and clinical biomarkers for patient-level plaque detection, auxiliary risk modeling, and visual interpretation.
 
-_PyTorch, OpenCV, YOLO, Ollama, Qwen, PaddleOCR-VL, SFT_
+_PyTorch, Torchvision, EfficientNet, Scikit-learn, Pandas, NumPy, Pillow, Matplotlib, Grad-CAM_
 
-- Developed an asynchronous end-to-end manga translation pipeline covering text detection, OCR, image inpainting, translation, and text rendering with GPU-accelerated processing.
-- Fine-tuned PaddleOCR-VL on 21,000 Manga109 images via SFT, raising Japanese Exact Match from 9.2% to 65.9% and lowering Character Error Rate from 55.4% to 9.1%.
-- Built a VRAM-aware runtime manager and local LLM translation workflow with Ollama and Qwen 3.5, dynamically scaling image resolution and preserving cross-panel narrative consistency.
+- Architected a PyTorch multimodal pipeline that fused EfficientNet-B0 ultrasound embeddings with an MLP over 8–9 clinical variables using gated fusion across 300 patients and 680 images.
+- Engineered patient-level mean pooling, focal/masked multi-task losses, and patient-disjoint stratified 5-fold cross-validation, reporting 0.8881 ± 0.1236 mean AUC-ROC for plaque detection.
+- Built patient-level Grad-CAM explanations that generated per-image heatmap overlays while preserving multi-image context, enabling visual inspection of evidence behind individual predictions.
 
 ### Vietnamese Legal RAG System
 
@@ -180,89 +220,18 @@ _Next.js, TypeScript, React, Supabase, PostgreSQL, pgvector, DeepSeek, Gemini_
 - Engineered resumable crawl and translation jobs with layered anti-bot fallbacks, SSE progress streaming, pause, resume, cancel, and retry controls, and pre-run cost estimation.
 - Extracted timelines, characters, and terminology into structured knowledge, then used pgvector-backed retrieval for semantic lore search, adaptive story Q&A, and grounded character chat.
 
-### Carotid Artery Atherosclerosis Detection
+### TutorDesk
 
-https://github.com/taingph2502/carotid-artery-atherosclerosis-detection
+https://github.com/taingph2502/TutorDesk
 
-May 2026 - Jul 2026
+Sep 2026 - Sep 2026
 
-_PyTorch, Torchvision, EfficientNet, Scikit-learn, Pandas, NumPy, Pillow, Matplotlib, Grad-CAM_
+A local-first learning workspace, in early development, that turns sources the learner approves into study material with citations and a learner model they can inspect.
 
-An explainable multimodal deep learning system that combines carotid ultrasound images and clinical biomarkers for patient-level plaque detection, auxiliary risk modeling, and visual interpretation.
+_Next.js, TypeScript, FastAPI, PostgreSQL, SQLAlchemy, Pydantic, Docker_
 
-- Architected a PyTorch multimodal pipeline that fused EfficientNet-B0 ultrasound embeddings with an MLP over 8–9 clinical variables using gated fusion across 300 patients and 680 images.
-- Engineered patient-level mean pooling, focal/masked multi-task losses, and patient-disjoint stratified 5-fold cross-validation, reporting 0.8881 ± 0.1236 mean AUC-ROC for plaque detection.
-- Built patient-level Grad-CAM explanations that generated per-image heatmap overlays while preserving multi-image context, enabling visual inspection of evidence behind individual predictions.
-
-### AI News Aggregator
-
-https://github.com/taingph2502/ai-news-aggregator
-
-Jan 2026 - Feb 2026
-
-_OpenAI, Pydantic, RSS, Docling, PostgreSQL, Docker_
-
-An automated AI news briefing system that aggregates multi-source updates, generates concise technical summaries, ranks them by reader relevance, and emails a curated digest.
-
-- Engineered an end-to-end Python pipeline that collects OpenAI/Anthropic RSS and YouTube updates, enriches web pages with Docling and video transcripts, and delivers personalized AI briefings via SMTP.
-- Developed structured LLM workflows with the OpenAI Responses API and Pydantic schemas to generate source-constrained technical summaries, rank relevance against configurable reader profiles, and produce tailored email introductions.
-- Designed replaceable source, storage, AI, and delivery layers with PostgreSQL idempotency, duplicate model-call prevention, retryable page enrichment, and stage-level JSON reports for repeatable batch execution.
-
-### 2024 Data Science Salaries Analysis
-
-https://github.com/taingph2502/2024-DataScience-Salaries-Analysis
-
-Feb 2025 - May 2025
-
-A comparative salary-prediction study that evaluates traditional tabular models and LLM-based regression on real-world 2024 data science job listings.
-
-_Python, Pandas, scikit-learn, XGBoost, Optuna, PyTorch, Transformers, QLoRA, Streamlit_
-
-- Built an end-to-end salary prediction study from 2024 Glassdoor job data, covering Selenium-based collection, preprocessing, exploratory analysis, feature engineering, modeling, and deployment.
-- Tuned XGBoost with Optuna to reach R² = 0.82, outperforming a Linear Regression baseline at R² = 0.71.
-- Benchmarked tabular machine learning against few-shot LLM regression and a QLoRA-fine-tuned Llama 3.1 model, then exposed all three approaches through an interactive Streamlit application.
-
-### Real-time Face Recognition
-
-https://github.com/taingph2502/Real-time-Face-Recognition
-
-Apr 2025 - May 2025
-
-A lightweight webcam application for enrolling, indexing, and recognizing known identities in real time using learned face embeddings.
-
-_PyTorch, timm, MTCNN, FAISS, OpenCV_
-
-- Implemented a command-line workflow for webcam face enrollment, detection, gallery management, and real-time recognition.
-- Designed a 128-dimensional, L2-normalized embedding model with a ResNet50d backbone and indexed gallery vectors in FAISS for cosine-similarity search.
-- Reduced frame-level prediction flicker with a configurable similarity threshold and sliding 5-of-7-frame voting, while supporting identity addition, removal, and index rebuilding.
-
-### Scene Text Recognition
-
-https://github.com/taingph2502/Scene-Text-Recognition
-
-Mar 2025 - Mar 2025
-
-A deployable OCR pipeline for detecting and recognizing text in natural-scene images through a modular training, API, and web-interface workflow.
-
-_PyTorch, YOLOv11, CRNN, CTC, FastAPI, Ray Serve, Streamlit_
-
-- Built a two-stage OCR pipeline that combines YOLOv11m text detection with ResNet34-backed CRNN recognition and CTC sequence decoding.
-- Trained and fine-tuned the models on ICDAR2003, recording detector precision of 0.881, recall of 0.905, and mAP@0.5 of 0.925 on the reported validation run.
-- Served modular detection and OCR APIs with FastAPI and Ray Serve, paired with a Streamlit interface for GPU-accelerated inference.
-
-### Dense Passage Retrieval
-
-https://github.com/taingph2502/Dense-Passage-Retrieval
-
-Jan 2025 - Mar 2025
-
-A compact, reproducible PyTorch implementation of Dense Passage Retrieval for learning and benchmarking open-domain document retrieval on Natural Questions.
-
-_PyTorch, Transformers, FAISS_
-
-- Reimplemented a streamlined DPR dual-encoder retrieval pipeline over the Natural Questions dataset and the December 2018 English Wikipedia snapshot.
-- Achieved 79.1% top-20 and 86.0% top-100 retrieval accuracy in the repository evaluation, compared with 78.4% and 85.4% reported by the original paper.
-- Packaged pretrained query and document encoders with reproducible embedding and FAISS retrieval entry points; generated embeddings in 15 hours and built and searched the index in 7 minutes 27 seconds on two NVIDIA T4 GPUs.
+- Defined a domain model in which citations stay pinned to immutable source versions, so later edits to a source never change earlier claims.
+- Set up a modular Next.js and Python monorepo with a versioned, generated API client and one command for linting, type checks, tests, and evaluations.
 
 # VII - Certifications
 
@@ -274,7 +243,7 @@ https://drive.google.com/file/d/1vsKy74spWcGNh7Qscad3LO6xMUkRxslH/view?usp=drive
 
 ### **IELTS — International English Language Testing System**
 
-_IDP Education Ltd | Oct 2025_
+_IDP Education Ltd | Oct 2025 | 7.0 overall_
 
 https://drive.google.com/file/d/127eHIz2o6ZOsf4o4nm9XrhAABMKuYtEc/view?usp=drive_link
 
@@ -304,41 +273,20 @@ https://drive.google.com/file/d/1LEBrhZtYyzz1L9Yh2nFA6cPdxVwH_U4g/view?usp=drive
 
 ### IELTS — International English Language Testing System
 
-_British Council | Mar 2022_
+_British Council | Mar 2022 | 7.0 overall_
 
 https://drive.google.com/file/d/1XKpMSHnzu5v5KgajIXiENKpwqI2Rn8ft/view?usp=drive_link
 
-# VIII - Social Activities
+# VIII - Research
 
-### Green Summer Volunteer Campaign of UIT Students' Union
+### Decomposing and Reducing the Compounding Error of Kolmogorov–Arnold Networks in Recursive Multi-step Forecasting of Multivariate Time Series
 
-_Member | Jul 2023 — Aug 2023_
+_An Empirical Study on Raw Water Quality Data from the Saigon River | Master's thesis, in progress_
 
-- Co-organized interactive technology fairs to introduce modern IT applications to local school students.
-- Provided free computer repair and technical assistance services to support local residents throughout the campaign.
-
-### Study Board of Software Engineering
-
-_English Team Member | Sep 2022 — Feb 2023_
-
-- Co-organized internal training sessions and final exam review workshops for students.
-
-### CS-UIT AI Club
-
-_Member | Sep 2022 — Feb 2023_
-
-- Researched and presented key AI academic papers during club seminars to broaden technical knowledge.
-- Participated in AI competitions to apply theoretical concepts into solving practical, data-driven problems.
-
-### Class Youth Union Committee
-
-_Committee Member | Sep 2022 — Feb 2023_
-
-- Assisted in planning and organizing class-level academic, cultural, and volunteering events.
-- Served as the primary liaison between the Faculty and the class to streamline communication and increase event participation.
+https://github.com/taingph2502/KAN-Recursive-Error-in-Timeseries
 
 # IX - Contact
 
 ### Let's Build Reliable AI Systems
 
-Have a role, project, or research idea involving LLM agents, RAG, or multimodal document AI? Email me at [tainguyenphu2502@gmail.com](mailto:tainguyenphu2502@gmail.com) or connect with me on [LinkedIn](https://www.linkedin.com/in/taingph2502/).
+Have a role, project, or research idea involving LLM agents, RAG, multimodal document AI, or voice? Email me at [tainguyenphu2502@gmail.com](mailto:tainguyenphu2502@gmail.com) or connect with me on [LinkedIn](https://www.linkedin.com/in/taingph2502/).
